@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a parsing bug, rule false positive, or CLI error.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: headers
+    attributes:
+      label: Sample HTTP headers or config snippet
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual output
+    validations:
+      required: true

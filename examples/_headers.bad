@@ -1,0 +1,8 @@
+# Misconfigured _headers example showcasing common caching bugs
+/
+  Cache-Control: public, max-age=604800
+  Set-Cookie: session=demo; Path=/
+  Vary: *
+
+/assets/bundle.12345678.css
+  Cache-Control: no-store, max-age=3600

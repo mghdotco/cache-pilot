@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile-check Python sources
+        run: python -m compileall -q src tests
+
+      - name: Run unit and integration tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke-test CLI demo and exports
+        run: |
+          PYTHONPATH=src python -m cache_pilot.cli demo --format html --out /tmp/cache.html
+          PYTHONPATH=src python -m cache_pilot.cli demo --format sarif --out /tmp/cache.sarif
+          PYTHONPATH=src python -m cache_pilot.cli audit-config --strict examples/_headers.good
+          test -s /tmp/cache.html && test -s /tmp/cache.sarif

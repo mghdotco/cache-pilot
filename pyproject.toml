@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cache-pilot"
+version = "1.0.0"
+description = "Zero-dependency RFC 9111 HTTP caching, CDN header policy, compression, and static asset config auditor with simulator, CI diff gate, HTML matrix report, and SARIF v2.1.0 export."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "MGH.CO", email = "hello@mghdotco.ir" }
+]
+keywords = [
+    "http-caching",
+    "rfc-9111",
+    "cache-control",
+    "cdn",
+    "core-web-vitals",
+    "web-performance",
+    "brotli",
+    "sarif",
+    "devops",
+    "linter"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Quality Assurance"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://mghdotco.ir"
+Repository = "https://github.com/mghdotco/cache-pilot"
+Issues = "https://github.com/mghdotco/cache-pilot/issues"
+
+[project.scripts]
+cache-pilot = "cache_pilot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

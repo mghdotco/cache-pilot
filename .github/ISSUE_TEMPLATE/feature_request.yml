@@ -1,0 +1,10 @@
+name: Rule or config format request
+description: Propose a new RFC 9111 rule or CDN config format.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed rule or format
+    validations:
+      required: true

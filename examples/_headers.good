@@ -1,0 +1,7 @@
+# Well-tuned Cloudflare Pages / Netlify _headers example
+/
+  Cache-Control: public, max-age=60, s-maxage=600, stale-while-revalidate=120
+  Vary: Accept-Encoding
+
+/assets/app.9f8a7b6c.js
+  Cache-Control: public, max-age=31536000, immutable
