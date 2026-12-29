@@ -70,8 +70,10 @@ def format_markdown(report: AuditReport) -> str:
         lines.append("| :---: | --- | --- | --- | --- |")
         for r in report.resources:
             for f in r.findings:
+                title = f.title.replace("|", "\\|")
+                rec = f.recommendation.replace("|", "\\|")
                 lines.append(
-                    f"| `{f.severity}` | `{r.target}` | `{f.rule_id}` | {f.title.replace('|', '\\|')} | {f.recommendation.replace('|', '\\|')} |"
+                    f"| `{f.severity}` | `{r.target}` | `{f.rule_id}` | {title} | {rec} |"
                 )
         lines.append("")
     lines.append("---")
